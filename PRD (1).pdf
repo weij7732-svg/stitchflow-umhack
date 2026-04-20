@@ -1,0 +1,331 @@
+PRODUCT REQUIREMENT 
+DOCUMENT (PRD) 
+Project Name: StitchFlow 
+Version: 2.0 (Pivoted from V1 Autonomous Engine to V2 Decision-Support Copilot) 
+EXECUTIVE SUMMARY: V1 Flaws & Structural 
+Changes to V2 
+Before detailing the V2 specifications, it is critical to outline why V1 was structurally flawed 
+and how V2 mitigates these enterprise risks. Human-in-the-loop workflow patterns are widely 
+used to improve auditability and keep critical decisions traceable, especially in higher-risk 
+automation settings.matterway+1 
+Major Flaws in V1 
+● Autonomous Execution Risk: V1 assumed AI could ingest messy data and 
+autonomously execute actions such as sending messages or updating systems. The 
+flaw was that LLMs can hallucinate, overcommit, or misinterpret ambiguous context, 
+and one wrong automated action can break user trust quickly.matterway 
+● Privacy & Compliance Blindspot: V1 sent raw, sensitive operational and user data 
+directly to the model. The flaw was that this increases privacy exposure and weakens 
+enterprise readiness when handling confidential workflow material.matterway 
+● Hallucinated Authority: V1 allowed AI to act like a definitive authority on 
+compliance or routing. The flaw was that AI should not silently certify legality or policy 
+correctness without evidence, confidence signals, and human sign-off.blogs.oracle+1 
+● Unstructured Output Reliance: V1 leaned too heavily on paragraphs and 
+summaries. The flaw was that free-text outputs are difficult to audit, approve, 
+compare, and track at scale inside operational workflows.zapier 
+Structural Changes in V2 
+● Redaction-First Architecture: PII and sensitive data are masked before they reach 
+the AI model. 
+● Decision-Support, Not Autonomous: The system drafts, suggests, screens, and 
+routes, while a human must approve execution. 
+● Evidence-Based Policy Screening: AI flags possible issues with cited evidence and 
+confidence rather than making silent compliance judgments. 
+● Transparent T&C/Contract UI: The UI distinguishes clearly between 
+precedent-derived clauses, AI-generated recommendations, and clauses that still 
+require legal review. 
+● Explicit Stateful Workflow Logic: Every workflow item moves through tracked 
+states, making the system adaptive, auditable, and recoverable under real-world 
+constraints.zapier+1 
+1. Project Overview 
+Problem Statement 
+Event and operations teams process highly fragmented, sensitive, and unstructured inputs 
+such as contracts, emails, forms, chats, screenshots, PDFs, and spreadsheet notes. Manual 
+handling is slow and error-prone, while fully autonomous AI processing introduces serious 
+risks around hallucination, privacy, compliance, and incorrect execution. Teams therefore 
+need a secure and auditable middle layer that can parse complex inputs, screen for policy 
+issues, reconcile conflicting evidence, and prepare structured execution drafts without 
+removing the human from the final decision.matterway 
+Target Domain 
+AI Systems & Enterprise Workflow Automation, with emphasis on: 
+● Secure document and message understanding 
+● Human-in-the-loop orchestration 
+● Policy and compliance screening 
+● Structured workflow execution support 
+● Multi-source operational coordination 
+Proposed Solution Summary 
+StitchFlow V2 is an AI-powered, human-in-the-loop decision-support engine. Using Z.AI’s 
+GLM-4.5 as the central reasoning engine, StitchFlow ingests messy inputs, applies redaction 
+before reasoning, screens for policy risks, compares documents, detects ambiguity and 
+contradictions, and outputs structured, reviewable actions such as Google Sheets rows, 
+dashboard items, clause annotations, and Gmail drafts for human 
+approval.developers.google+2 
+2. Background & Business Objective 
+Strategic Fit / Impact 
+StitchFlow V2 fits the hackathon theme by showing that AI workflow automation can be both 
+powerful and enterprise-safe. It uses GLM not as a chatbot layer but as the central 
+reasoning engine that turns fragmented operational material into adaptive workflow behavior 
+across multiple stages.z 
+The system is designed to prove that unstructured content can be transformed into 
+intelligent, automated processes while still respecting real-world constraints such as 
+ambiguity, incomplete data, policy sensitivity, and process failures.blogs.oracle+1 
+The Z.AI Advantage for StitchFlow 
+● Cost-Effective Scale: External references show GLM-4.5 pricing at about $0.60 per 
+million input tokens, making repeated extraction, screening, and multi-step reasoning 
+far more feasible for high-volume workflows.designforonline+1 
+● Agentic Consistency: GLM-4.5 is positioned for reasoning, tool use, and agentic 
+workflows, which suits structured workflow routing and decision support.z 
+● Massive Context: GLM-4.5 supports roughly 128K to 131K context, allowing the 
+system to hold policy references, precedent T&Cs, extracted document content, and 
+user instructions together during workflow reasoning.pricepertoken+2 
+3. Product Purpose 
+3.1 Main Goal of the System 
+To provide a secure, AI-enabled workflow coordinator that transforms messy multi-source 
+operational inputs into structured, reviewable decisions, while screening for compliance 
+risks, surfacing ambiguity, and preserving human control over execution.blogs.oracle+1 
+3.2 Intended Users 
+● Event Directors & Ops Managers 
+● Legal & Compliance Reviewers 
+● Administrative Coordinators 
+● Project and service operations teams 
+● Student committees and SME ops staff 
+4. System Functionalities 
+4.1 Core Workflow Architecture 
+The system operates as a Stateful Human-in-the-Loop (HITL) Engine: 
+Ingest → Redact → Reason (GLM) → Validate → Structure → Human Review → 
+Execute → Log 
+This hybrid design ensures that GLM handles interpretation and adaptive decision-making, 
+while deterministic system components handle validation, state transitions, retries, and 
+auditability.zapier+1 
+4.2 Key Functionalities (V2 Additions) 
+Pre-AI Redaction Engine 
+● Automatically detects and masks PII and sensitive identifiers before content is sent to 
+the model. 
+● Preserves enough context for reasoning while reducing privacy exposure. 
+● Supports reversible masking for internal workflows and fully redacted mode for safer 
+sharing. 
+Understanding of Unstructured Inputs 
+● Accepts free-text messages, form text, extracted document text, screenshots after 
+OCR, spreadsheet notes, and email content. 
+● Uses GLM to identify workflow type, operational intent, and relevant context across 
+mixed-format inputs. 
+Multi-Step Reasoning and Decision-Making 
+GLM is used in a staged reasoning chain to: 
+● classify workflow type, 
+● extract entities, 
+● detect ambiguity, 
+● identify missing required data, 
+● reconcile conflicting evidence, 
+● perform policy screening, 
+● recommend the next best action, 
+● return strict structured output. 
+This directly satisfies the requirement for multi-step reasoning across workflow stages. 
+Dynamic Task Orchestration 
+StitchFlow coordinates tool and API actions such as: 
+● generating spreadsheet review rows, 
+● creating task cards, 
+● routing items into clarification or escalation queues, 
+● generating Gmail drafts, 
+● updating workflow dashboards, 
+● suggesting file organization and storage mappings. 
+The orchestration is dynamic because GLM reasoning determines what should happen next 
+based on the content and current state of the workflow.developers.google+1 
+Generation of Structured, Actionable Outputs 
+The system outputs: 
+● JSON objects, 
+● reviewable Google Sheets rows, 
+● structured dashboard cards, 
+● clause comparison tables, 
+● policy flags with confidence, 
+● draft emails, 
+● audit log entries, 
+● state transitions. 
+This satisfies the requirement for structured, actionable outputs. 
+Policy & Compliance Screening (Evidence & 
+Confidence) 
+● Uses GLM to scan documents and proposals against loaded policies, SOPs, clause 
+libraries, or Shariah-related guidance. 
+● If a potential issue is detected, the system provides: 
+○ confidence score, 
+○ source evidence from the input, 
+○ policy reference, 
+○ escalation recommendation. 
+● The system takes no autonomous action on this category of input and immediately 
+routes it for human review. 
+This is intentionally framed as policy screening with evidence and confidence, not 
+automatic compliance approval.blogs.oracle+1 
+Reviewable Spreadsheet Integration 
+● Instead of relying on raw text summaries, AI writes structured outputs into Google 
+Sheets. 
+● Each row represents a reviewable workflow item with fields such as: 
+○ Item ID 
+○ Source 
+○ Extracted Entities 
+○ Status 
+○ Confidence 
+○ Missing Fields 
+○ Recommended Action 
+○ Policy Flag 
+○ Human Decision 
+● This turns AI outputs into operationally manageable rows rather than unstructured 
+prose. 
+Gmail Draft Workflow 
+● When the workflow requires a response, StitchFlow creates a Gmail draft rather than 
+sending directly. 
+● Gmail’s API officially supports draft creation and sending, which fits the product’s 
+human-approval design.developers.google+1 
+● WhatsApp-style automation, if shown in prototype form, follows the same 
+assist-and-approve pattern rather than autonomous sending. 
+Multi-File Insight & T&C Simulation UI 
+Users can upload multiple precedent T&Cs or related operational documents. StitchFlow 
+synthesizes a tailored draft and provides structural analysis. 
+UI Requirement: the frontend explicitly labels clause origin: 
+● Green: Clauses pulled from precedent files 
+● Blue: AI-generated recommendations 
+● Red / Warning: Clauses that still require legal review 
+This prevents users from confusing generated text with trusted precedent material. 
+AI Simulation 
+● The system can simulate different reader personas to identify friction points, possible 
+loopholes, confusing terms, or structural weaknesses in a document. 
+● This is presented as simulated feedback only, not as legal truth. 
+Human Review Loops 
+● Real human edits, approvals, rejections, and overrides are captured separately from 
+AI simulation. 
+● If a user edits a Gmail draft or changes a review row, the system logs this as 
+operational feedback for future prompt and workflow tuning.zapier+1 
+4.3 Stateful & Adaptive Workflow Engine 
+To fully comply with the brief, StitchFlow maintains explicit workflow states such as: 
+● New 
+● Ingested 
+● Redacted 
+● Parsed 
+● Needs Clarification 
+● Policy Review Required 
+● Ready for Review 
+● Draft Ready 
+● Approved 
+● Executed 
+● Retrying 
+● Failed 
+● Escalated 
+● Completed 
+This state model makes the engine adaptive, because the next action depends not just on 
+the latest input but also on the item’s current state, prior errors, prior clarifications, and 
+review history.zapier+1 
+4.4 Real-World Constraint Handling 
+Ambiguity 
+If GLM detects multiple plausible interpretations or low confidence: 
+● the system does not proceed silently, 
+● it shows top interpretations, 
+● it asks a clarification question, 
+● and it blocks downstream execution until clarified. 
+Incomplete Data 
+If required fields are missing: 
+● the system stores the partial extraction, 
+● moves the item to Needs Clarification, 
+● generates a targeted follow-up question, 
+● and resumes processing only after the missing information is added. 
+Conflicting Evidence 
+If different files contain contradictory dates, names, amounts, or obligations: 
+● GLM surfaces the contradiction, 
+● the system shows the conflicting evidence, 
+● and routes the item to human review. 
+Process Failures 
+If any workflow step fails: 
+● malformed model output triggers schema validation and retry, 
+● failed integrations move the item into retry or failed state, 
+● draft payloads and partial results are preserved, 
+● repeated failures escalate visibly to a human. 
+These mechanisms make the system compliant with the brief’s requirement to handle 
+ambiguity, incomplete data, and process failures in real-world workflows.dev+1 
+4.5 GLM Dependency Statement 
+Without GLM, StitchFlow can still store files and trigger fixed APIs, but it cannot interpret 
+ambiguous requests, reconcile conflicting evidence, adapt to incomplete data, or coordinate 
+multi-stage workflow decisions. Without GLM, the system degrades into passive storage plus 
+rigid connector logic and loses the intelligence required to function as a true workflow 
+engine.dev+1 
+5. User Stories & Use Cases 
+User Stories 
+● As a Compliance Officer, I want uploaded documents to be screened against our 
+policy library with quoted evidence and confidence, so I can review possible issues 
+quickly. 
+● As an Ops Manager, I want AI extractions to populate Google Sheets as 
+pending-review rows, so I can approve or reject actions systematically. 
+● As an Event Planner, I want to upload multiple past event T&Cs and receive a new 
+draft with precedent clauses, AI recommendations, and legal-review sections clearly 
+distinguished. 
+● As a Coordinator, I want the AI to prepare Gmail drafts for vendor or stakeholder 
+communication, so I retain full control over what is actually sent. 
+● As a reviewer, I want contradictions and missing fields surfaced before execution, so 
+incomplete or conflicting requests do not move forward silently. 
+Main Use Cases 
+● Input-to-Workflow Flow: User submits content, GLM interprets it, extracts entities, 
+detects issues, and recommends the next action. 
+● Clarification Flow: Missing information causes the system to generate a clarification 
+request and hold the item in the proper state. 
+● Policy Escalation Flow: Flagged content is routed into policy review with evidence 
+and confidence. 
+● Operational Dashboard Flow: Users review all workflow items by state, confidence, 
+urgency, and review status. 
+● Failure Recovery Flow: If model output or an API step fails, the item moves into 
+retry or escalation rather than being silently dropped. 
+6. Features Included (MVP Scope) 
+● Ingestion & Redaction: File upload with automatic masking of sensitive data before 
+reasoning 
+● Z.AI GLM-4.5 Reasoning Layer: Multi-step prompt chain for extraction, contradiction 
+checks, policy screening, and next-action recommendation 
+● Policy Screening Dashboard: UI showing flagged issues, confidence scores, and 
+source evidence 
+● Google Sheets Sync: AI-generated rows for review and state management 
+● Gmail API Integration: Draft creation for outbound 
+communicationdevelopers.google+1 
+● T&C Comparison UI: Color-coded text interface for precedent, generated, and 
+legal-review clauses 
+● Clarification Flow: Missing-data and ambiguity handling 
+● Stateful Workflow Engine: Explicit item states and transitions 
+● Retry & Escalation Logic: Failure recovery for model or integration errors 
+● Audit Trail: Logging of decisions, human overrides, and workflow transitionszapier 
+7. Features Not Included (Scope Control) 
+● Fully autonomous messaging or execution 
+● Automatic legal or regulatory certification 
+● Autonomous approval of high-risk policy cases 
+● Post-processing-only redaction 
+● Full production-grade WhatsApp automation 
+● Large-scale model fine-tuning 
+● Long-term predictive analytics 
+8. Assumptions & Constraints 
+● Cost Constraint: GLM-4.5’s external pricing references suggest that multi-step 
+workflow prompting is financially feasible for prototyping and heavier operational 
+usage.designforonline+1 
+● Context Constraint: The large context window supports precedent files, policy 
+references, and workflow instructions in one reasoning pass, within practical 
+bounded limits.pricepertoken+1 
+● Human Bottleneck Expected: Execution speed is intentionally limited by human 
+review for sensitive or high-impact steps. 
+● Prototype Integration Limits: Some connectors may be demo-level, and some 
+inputs may rely on extracted text rather than full production OCR. 
+9. Risks & Mitigations 
+● Risk: False Positives in Policy Screening. The AI may flag lawful activities due to 
+ambiguous wording. 
+Mitigation: The system acts only as a recommender, provides evidence and 
+confidence, and routes the decision to a human reviewer.matterway 
+● Risk: Spreadsheet Drift. Sheet rows may become the latest operational state even 
+if underlying docs change. 
+Mitigation: Treat sheets as the official review layer and log overrides as part of the 
+audit trail.zapier 
+● Risk: Precedent vs Generated Confusion. Users may overtrust synthesized T&Cs. 
+Mitigation: Strict UI labeling and required review markings before export. 
+● Risk: Model Misclassification or Hallucinated Extraction. 
+Mitigation: Schema validation, retry logic, clarification flow, and blocked execution 
+on low confidence. 
+● Risk: Silent Failure in API Orchestration. 
+Mitigation: Retry queue, preserved partial state, failure logging, and escalation.dev 
+● Risk: Privacy Exposure. 
+Mitigation: Redaction-first architecture and controlled access to original content. 
+10. Success Criteria 
+StitchFlow V2 is successful if it demonstrates that GLM enables: 
+● understanding of unstructured inputs, 
+● multi-step reasoning across workflow stages, 
+● dynamic orchestration with tool and API interactions, 
+● structured actionable outputs, 
+● stateful adaptation under ambiguity, 
+● recovery from incomplete data and process failures. 
+○  
